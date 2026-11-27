@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Educ 104 Prelim Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Lexend:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clear, encouraging; nothing to decode, nothing heard.
+   IDEA: a printed answer booklet, opened one page at a time.
+   PICTURE: the question card itself, large, with tap-to-define words.
+   COLOUR and TYPE: white paper, deep ink blue, one sunflower highlight; Atkinson Hyperlegible for reading, Lexend for headings.
+   LAYOUT: one reading column, slim progress strip on top, big Back/Next bar fixed at the bottom. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0f1620);--paper:light-dark(#ffffff,#161f2b);--sunk:light-dark(#eef1f5,#1f2a38);
+ --ink:light-dark(#121a26,#eef2f7);--muted:light-dark(#4b5666,#aab5c3);--line:light-dark(#c7cfda,#364558);
+ --blue:light-dark(#1a4f9c,#8db7ef);--blue-bg:light-dark(#e3ecf9,#1a2d47);
+ --sun:light-dark(#ffe27a,#6a5510);--flag:light-dark(#a54a00,#f3ad62);--flag-bg:light-dark(#fdeedc,#3a2915);
+ --ok:light-dark(#1c7a3a,#7fd39a);--ok-bg:light-dark(#dff2e5,#16301f);
+ --font-h:"Lexend","Atkinson Hyperlegible",system-ui,sans-serif;--font-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;--scale:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:calc(17px * var(--scale))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--font-b);overflow-x:clip;
+ padding-top:env(safe-area-inset-top,0px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--font-h);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+[hidden]{display:none!important}
+.col{max-width:760px;margin:0 auto}
+mark{background:var(--sun);color:inherit;padding:0 .15em;border-radius:3px;font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toprow h1{font-size:1rem;flex:1;min-width:10em}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tb{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:6px 12px;font-weight:700;font-size:.88rem;min-height:44px}
+.tb[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bar{height:10px;background:var(--sunk);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.stat{font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+main{padding-block:22px 150px}
+.scr{display:grid;gap:18px}
+.start h2{font-size:clamp(1.9rem,6vw,2.6rem)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.steps li::before{counter-increment:s;content:counter(s);width:2.1em;height:2.1em;border-radius:50%;background:var(--blue);color:var(--paper);display:grid;place-items:center;font-family:var(--font-h);font-weight:700}
+.steps b{display:block}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:8px;padding:1px 8px;background:var(--sunk);font-size:.9rem;font-weight:700;white-space:nowrap}
+.field{display:grid;gap:6px}
+.field label{font-weight:700}
+.field input{border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);font-size:1.05rem}
+.field input:focus,.ans input:focus,textarea:focus{border-color:var(--blue);outline:none}
+.note{background:var(--blue-bg);border-radius:12px;padding:12px 16px}
+.big{border:0;background:var(--blue);color:var(--paper);border-radius:12px;padding:14px 26px;font-family:var(--font-h);font-weight:700;font-size:1.15rem;justify-self:start;min-height:52px}
+.big:disabled{opacity:.45;cursor:default}
+.qh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qn{font-family:var(--font-h);font-weight:700;font-size:1.25rem}
+.part{font-size:.85rem;font-weight:700;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:1px 10px}
+.flagged{font-size:.85rem;font-weight:700;background:var(--flag-bg);color:var(--flag);border-radius:999px;padding:2px 10px}
+.qt{font-size:1.22rem;line-height:1.55;display:grid;gap:10px;background:var(--paper);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:14px;padding:16px 18px}
+.qt .ask{font-family:var(--font-h);font-weight:500}
+.word{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.92rem;color:var(--muted)}
+.gl{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline dotted 2px;text-underline-offset:4px;text-decoration-color:var(--blue);cursor:help}
+.gl[aria-expanded=true]{background:var(--blue-bg);border-radius:4px}
+.defs{display:grid;gap:8px}
+.def{background:var(--blue-bg);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:10px 14px}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 16px;font-size:1.06rem;line-height:1.45;min-height:56px}
+.opt .L{width:2.2em;height:2.2em;border-radius:9px;display:grid;place-items:center;background:var(--sunk);font-family:var(--font-h);font-weight:700}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-checked=true]{border-color:var(--blue);background:var(--blue-bg);box-shadow:inset 0 0 0 1px var(--blue)}
+.opt[aria-checked=true] .L{background:var(--blue);color:var(--paper)}
+.opt[aria-checked=true] .tick{display:block}
+.tick{display:none;grid-column:2;font-size:.86rem;font-weight:700;color:var(--blue)}
+.opt .gl{text-decoration-thickness:1.5px}
+.ans{display:grid;gap:6px}
+.ans label{font-weight:700}
+.ans input{border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);font-size:1.1rem}
+textarea{width:100%;min-height:11em;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);font-size:1.05rem;line-height:1.55;resize:vertical}
+.count{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);
+ padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.nav .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.nb{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:12px 14px;font-weight:700;min-height:52px}
+.nb.pri{background:var(--ink);color:var(--paper)}
+.nb:disabled{opacity:.35;cursor:default}
+.nav .tb{min-height:52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(3.1em,1fr));gap:6px}
+.cell{border:2px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 0;font-weight:700;font-variant-numeric:tabular-nums;min-height:44px;position:relative}
+.cell.a{background:var(--ok-bg);border-color:var(--ok)}
+.cell.f::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--flag)}
+.cell.f{border-color:var(--flag)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.sw{width:16px;height:16px;border-radius:4px;border:2px solid var(--line);display:inline-block}
+.sw.a{background:var(--ok-bg);border-color:var(--ok)}.sw.f{border-color:var(--flag)}
+.warn{background:var(--flag-bg);border-radius:12px;padding:12px 16px}
+.confirm{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:16px;display:grid;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.done{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--ok-bg);border-radius:14px;padding:16px}
+.done .t{width:52px;height:52px;border-radius:50%;background:var(--ok);display:grid;place-items:center}
+.done svg{stroke:var(--paper);fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.how{display:grid;gap:8px;margin:0;padding-left:1.3em}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px}
+.mcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(4.6em,1fr));gap:4px;font-variant-numeric:tabular-nums}
+.mcg span{display:flex;justify-content:space-between;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-weight:700}
+.mcg i{font-style:normal;font-weight:400;color:var(--muted)}
+.sheet ol{margin:0;padding-left:2.4em}
+.rf{white-space:pre-wrap;background:var(--sunk);border-radius:10px;padding:10px 12px}
+textarea.copy{min-height:8em;font-size:.85rem}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:520px){.nav .tb span{display:none}.qt{font-size:1.12rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top col" id="top" hidden>
+ <div class="toprow">
+  <h1>Educ 104 · Prelim Exam</h1>
+  <div class="tools" aria-label="Display settings">
+   <button class="tb" type="button" id="tS" aria-label="Smaller text">A−</button>
+   <button class="tb" type="button" id="tB" aria-label="Larger text">A+</button>
+   <button class="tb" type="button" id="tAll">All questions</button>
+  </div>
+ </div>
+ <div class="bar" aria-hidden="true"><i id="pb"></i></div>
+ <p class="stat" id="ps" aria-live="polite"></p>
+</header>
+<main class="col" id="main"></main>
+<nav class="nav" id="nav" hidden aria-label="Move between questions">
+ <div class="in">
+  <button class="nb" type="button" id="bP">← Back</button>
+  <div><button class="tb" type="button" id="bF" aria-pressed="false">⚑ <span>Mark to check later</span></button></div>
+  <button class="nb pri" type="button" id="bN">Next →</button>
+ </div>
+</nav>
+<script>
+{
+const DATA={"mc": [{"n": 1, "stem": "Which best defines special education?", "opts": ["A type of education that is provided in separate institutions", "A curriculum designed for gifted learners and unique learners", "A specially designed instruction that addresses the unique needs of learners", "A type of education that requires all learners to use the same instructional method"], "plain": "What is the BEST definition of special education?"}, {"n": 2, "stem": "Which classroom scenario best reflects the ultimate goal of special education within an inclusive system?", "opts": ["A teacher groups students by disability category and delivers the same modified lesson to each group, regardless of individual progress", "A teacher sets individualized, goal-oriented learning experiences that help each learner reach their fullest potential", "A teacher gives students with IEPs extra time and simplified materials so they can match the same test scores as their peers", "A teacher pulls students with special needs out of core academic classes so they can focus on functional life-skills training instead"], "plain": "In an inclusive school system, what is the main goal of special education?\nWhich classroom shows this goal BEST?"}, {"n": 3, "stem": "Which concept refers to the wide range of differences among students in abilities, backgrounds, learning styles, and experiences?", "opts": ["Inclusive Education", "Learner diversity", "Normalization", "Accessibility"], "plain": "Students are different in abilities, backgrounds, learning styles, and experiences.\nWhich concept names this wide range of differences?"}, {"n": 4, "stem": "A teacher provides a learner with a modified activity because the learner requires additional support to achieve the same learning outcome as classmates. This demonstrates:", "opts": ["Equality", "Equity", "Inclusion", "Exclusion"], "plain": "A learner needs extra support to reach the same learning outcome as classmates.\nSo the teacher gives the learner a modified activity.\nWhat does this show?"}, {"n": 5, "stem": "How can a school head best explain the distinction between equity and equality during a faculty meeting?", "opts": ["Equality provides identical resources to every student, whereas equity allocates support based on individual needs to ensure equal opportunity.", "Equality and equity mean the same thing — both require giving every student the exact same materials and instructional time.", "Equity means every student receives extra support regardless of need, while equality means only struggling students receive support.", "Equality focuses on treating students the same regardless of outcome, while equity focuses on giving more advantaged students more resources to maintain their lead."], "plain": "A school head will explain the difference between equity and equality in a faculty meeting.\nWhich explanation is BEST?"}, {"n": 6, "stem": "Which practice best demonstrates authentic inclusive education?", "opts": ["Enrolling a student with autism in a regular school but scheduling them in a separate resource room for all academic instruction, since it's \"their own building\"", "Allowing students with disabilities to join non-academic subjects like PE and Art with their peers, but pulling them out into a separate room for all core academic subjects", "Placing students with disabilities in the general classroom, but expecting them to keep pace with the same instructional method and pacing as everyone else, without any adjustments", "Educating learners with and without disabilities together in the same age-appropriate general classroom, with the supports each student needs to fully participate"], "plain": "Which practice shows true (authentic) inclusive education BEST?"}, {"n": 7, "stem": "A newly constructed school installs ramp entrances, wide doorways, adjustable-height desks, and accessible digital learning tools across all classrooms. These features illustrate:", "opts": ["Curricular differentiation", "Classroom intervention", "Inclusive Education", "Accessibility"], "plain": "A new school has ramp entrances, wide doorways, desks that can be raised or lowered, and digital learning tools that everyone can use.\nWhat do these features show?"}, {"n": 8, "stem": "A teacher uses visual materials, hands-on activities, group work, and individualized support in one lesson. Which principle is being demonstrated?", "opts": ["Learner-centered teaching, which adapts methods to meet diverse student needs", "Differentiated instruction, which varies content or pacing based on readiness levels", "Cooperative learning, which structures group work to promote peer-supported achievement", "Universal Design for Learning, which provides multiple means of engagement, representation, and expression"], "plain": "In one lesson, a teacher uses visual materials, hands-on activities, group work, and individualized support.\nWhich principle is the teacher using?"}, {"n": 9, "stem": "Despite expressing willingness to implement inclusive practices, several teachers struggle due to a lack of training in adaptive teaching strategies and IEP design. What barrier to inclusion is present?", "opts": ["Negative attitudes toward students with disabilities", "Inadequate professional development and teacher training", "Lack of administrative support for implementing individualized accommodations", "Insufficient time allotted for collaborative planning between general and special education teachers"], "plain": "Some teachers want to use inclusive practices.\nBut they have no training in adapting their teaching or in designing IEPs.\nWhat barrier to inclusion is this?"}, {"n": 10, "stem": "A school has no ramps, accessible materials, or appropriate assistive tools. What type of barrier is primarily illustrated?", "opts": ["Physical barrier", "Attitudinal barrier", "Institutional barrier", "Communication barrier"], "plain": "A school has no ramps, no accessible materials, and no assistive tools.\nWhat type of barrier does this MAINLY show?"}, {"n": 11, "stem": "Research indicates that well-supported inclusive classrooms benefit both neurotypical students and students with special needs. Which outcome represents a major social benefit of inclusive education?", "opts": ["Greater efficiency in classroom management by grouping students with similar needs together", "Enhanced empathy, collaboration, and communication across diverse peer groups", "Increased academic competition that motivates students to outperform their peers", "Reduced need for students to interact outside of pre-assigned partners or groups"], "plain": "Research says well-supported inclusive classrooms help all students, both neurotypical students and students with special needs.\nWhich one is a major SOCIAL benefit of inclusive education?"}, {"n": 12, "stem": "Within an inclusive educational paradigm, how should teachers view individual student differences?", "opts": ["As deficits that need to be remediated so students can eventually keep pace with typical peers", "As challenges to be minimized through standardized routines that treat all students the same way", "As valuable assets and opportunities to enrich the learning environment", "As factors best addressed by specialists elsewhere, rather than within the teacher's own instructional planning"], "plain": "In inclusive education, how should teachers see the differences among their students?"}, {"n": 13, "stem": "Which classroom practice best represents responsive instruction?", "opts": ["Using a single teaching method for all learners because it's the most efficient way to cover the curriculum", "Giving identical assessments to all learners to ensure consistency and fairness in grading", "Providing accommodations only to students with formal diagnoses, while withholding support from others who may also need it", "Adapting teaching methods and pacing according to individual learner needs and ongoing assessment data"], "plain": "Which classroom practice shows responsive instruction BEST?"}, {"n": 14, "stem": "Differentiated instruction may involve modifying content based on a learner's:", "opts": ["Readiness, interest, and learning profile", "Grade level only, regardless of individual performance or needs", "Seating arrangement, assuming physical proximity alone addresses learning differences", "Standardized test score from a single prior assessment, applied without ongoing reassessment"], "plain": "In differentiated instruction, a teacher may change the content based on which of these?"}, {"n": 15, "stem": "Which dimension of learner diversity refers to differences in family income, access to resources, nutrition, and home support?", "opts": ["Cultural diversity", "Ability differences", "Linguistic diversity", "Socioeconomic diversity"], "plain": "Some learners are different in family income, access to resources, food (nutrition), and support at home.\nWhich type of learner diversity is this?"}, {"n": 16, "stem": "Which philosophy emphasizes learner-centered teaching by recognizing each student's individual needs, interests, and potential?", "opts": ["Humanistic philosophy", "Medical model", "Institutionalization", "Exclusion philosophy"], "plain": "Which philosophy puts the learner at the center and recognizes each student's own needs, interests, and potential?"}, {"n": 17, "stem": "The philosophy of inclusion advocates that educational systems should:", "opts": ["Sort students into separate tracks based on assessed academic ability, so instruction can be tailored more efficiently", "Transform general schools into welcoming environments that adapt structures, curricula, and attitudes to accommodate diverse needs", "Prioritize measurable academic outcomes as the primary indicator of a school's success, with social-emotional growth treated as secondary", "Rely on general educators alone to meet all student needs, without structural or systemic changes to schools themselves"], "plain": "What does the philosophy of inclusion say schools should do?"}, {"n": 18, "stem": "Which philosophical perspective promotes collaborative learning through interaction, discussion, and shared experiences?", "opts": ["Humanism", "Normalization", "Medical model", "Social constructivism"], "plain": "Which philosophy says students learn together through interaction, discussion, and shared experiences?"}, {"n": 19, "stem": "The Principle of Normalization advocates that individuals with disabilities should:", "opts": ["Live and learn in specialized residential facilities designed to provide consistent, controlled care", "Have access to patterns of life and conditions of daily living as close as possible to regular societal norms", "Receive education and support primarily through a medical model focused on treating impairment", "Participate in community life only after demonstrating readiness through separate preparatory programs"], "plain": "What does the Principle of Normalization say about people with disabilities?"}, {"n": 20, "stem": "Why are philosophical foundations essential for prospective educators in special and inclusive education?", "opts": ["They provide ethical principles and value systems that guide inclusive teaching practices and decision-making", "They provide a theoretical framework that replaces the need for practical, hands-on teaching experience", "They establish a fixed set of rules that eliminate the need for ongoing professional judgment in the classroom", "They primarily serve to standardize curriculum content across all students, regardless of individual needs"], "plain": "Why are philosophical foundations important for future teachers in special and inclusive education?"}, {"n": 21, "stem": "During ancient history, societies often attributed physical and mental disabilities to divine wrath or evil spirits, frequently resulting in abandonment or infanticide. Which era reflects this perspective?", "opts": ["Era of Institutionalization", "Era of Medical Model", "Era of Extermination", "Era of Ridicule"], "plain": "In ancient times, many people believed that disabilities came from angry gods or evil spirits.\nBecause of this, many babies with disabilities were left alone to die or were killed.\nWhich era is this?"}, {"n": 22, "stem": "During the Middle Ages and Renaissance, individuals with physical deformities or cognitive differences were frequently mocked or displayed in public courts and circuses for entertainment. Which era does this describe?", "opts": ["Era of Institutionalization", "Era of Medical Model", "Era of Extermination", "Era of Ridicule"], "plain": "In the Middle Ages and the Renaissance, people with physical differences or learning differences were often laughed at.\nThey were shown in royal courts and circuses to entertain people.\nWhich era is this?"}, {"n": 23, "stem": "The 19th century saw the growth of large residential facilities meant to shelter individuals with disabilities. Over time, these facilities shifted toward isolation, custodial care, and segregation from society. Which era was this?", "opts": ["Era of Institutionalization", "Era of Medical Model", "Era of Extermination", "Era of Ridicule"], "plain": "In the 1800s (the 19th century), large buildings were made to house people with disabilities.\nLater, these places only gave basic care and kept people apart from society.\nWhich era is this?"}, {"n": 24, "stem": "Which 18th-century French educator established the first free public school for the Deaf in Paris and developed a structured sign system for instruction?", "opts": ["Thomas Hopkins Gallaudet", "Charles-Michel de l'Épée", "Edouard Séguin", "Louis Braille"], "plain": "In the 1700s (the 18th century), a French educator opened the first free public school for the Deaf in Paris.\nHe also made a structured sign system for teaching.\nWho was he?"}, {"n": 25, "stem": "In 1824, which French educator invented a tactile raised six-dot code that revolutionized reading and writing for individuals with visual impairments?", "opts": ["Thomas Hopkins Gallaudet", "Charles-Michel de l'Épée", "Edouard Séguin", "Louis Braille"], "plain": "In 1824, a French educator invented a code of six raised dots that people read by touch.\nIt changed reading and writing for people with visual impairments.\nWho was he?"}, {"n": 26, "stem": "Who established the first school for the Deaf in the United States in 1817?", "opts": ["Edouard Séguin", "Thomas Gallaudet", "Louis Braille", "Padre José Ponce de León"], "plain": "Who started the first school for the Deaf in the United States in 1817?"}, {"n": 27, "stem": "Which historical figure attempted to educate Victor, the “Wild Boy of Aveyron,” through systematic training?", "opts": ["Jean-Marc-Gaspard Itard", "Charles-Michel de l'Épée", "Thomas Gallaudet", "Dr. Maria Villa Francisco"], "plain": "Victor was known as the “Wild Boy of Aveyron.”\nWho tried to teach him through step-by-step (systematic) training?"}, {"n": 28, "stem": "Formal special education in the Philippines began during the American colonial period (1907) with the establishment of the Insular School for the Deaf and the Blind in Manila. Who was the pioneer American teacher that founded this school?", "opts": ["Jean-Marc-Gaspard Itard", "Charles-Michel de l'Épée", "Thomas Gallaudet", "Dr. Maria Villa Francisco"], "plain": "Special education in the Philippines formally began in 1907, during the American colonial period.\nThat year, the Insular School for the Deaf and the Blind opened in Manila.\nWhich American teacher founded this school?"}, {"n": 29, "stem": "Which Philippine law officially recognizes Filipino Sign Language (FSL) as the national sign language of the Deaf community and mandates its use in schools, broadcast media, and government transactions?", "opts": ["Republic Act 7277", "Republic Act 10533", "Republic Act 11106", "Republic Act 11650"], "plain": "Which Philippine law makes Filipino Sign Language (FSL) the national sign language of the Deaf community?\nThis law also says FSL must be used in schools, TV and radio, and government transactions."}, {"n": 30, "stem": "Which law, passed in 2022, instituted a policy of inclusion and services for learners with disabilities in support of inclusive education?", "opts": ["RA 7277", "RA 11106", "RA 11650", "PD 603"], "plain": "Which law, passed in 2022, created a policy of inclusion and services for learners with disabilities?"}], "id": [{"n": 31, "stem": "This field of education refers to specially designed instruction, tailored to address the unique needs of learners with disabilities, exceptionalities, or other diverse learning conditions.", "plain": "This field of education gives specially designed instruction.\nIt meets the unique needs of learners with disabilities, exceptionalities, or other different learning conditions."}, {"n": 32, "stem": "This educational approach places students with disabilities alongside typically developing peers in the same general education classroom, supported by appropriate accommodations.", "plain": "In this approach, students with disabilities learn in the same general education classroom as their typically developing peers.\nThey get the accommodations they need."}, {"n": 33, "stem": "This concept goes beyond equality by allocating individualized support based on need, so that learners with different starting points can each reach their full potential.", "plain": "This concept goes further than equality.\nIt gives each learner the support they need, so learners who start at different points can all reach their full potential."}, {"n": 34, "stem": "This principle calls for designing physical spaces, materials, and instruction from the outset so they are usable by the widest possible range of learners, including those with disabilities.", "plain": "This principle says: plan spaces, materials, and lessons from the very start, so that as many learners as possible can use them, including learners with disabilities."}, {"n": 35, "stem": "It refers to the unique combination of characteristics — such as culture, language, ability, and learning style — that each learner brings to the classroom, shaping how they participate and learn.", "plain": "Each learner brings a different mix of culture, language, ability, and learning style to the classroom.\nThis mix shapes how they take part and learn.\nWhat is this called?"}, {"n": 36, "stem": "This teaching approach involves ongoing adjustment of methods, activities, and assessment strategies based on real-time observation of learner needs.", "plain": "In this way of teaching, the teacher keeps changing methods, activities, and assessments.\nThe changes are based on what the teacher sees learners need at that moment."}, {"n": 37, "stem": "This specific instructional strategy modifies content based on readiness, process based on learning profile, product based on interest, and assessment methods accordingly.", "plain": "This teaching strategy changes:\n• the content, based on readiness\n• the process, based on learning profile\n• the product, based on interest\n• the assessment methods, to match."}, {"n": 38, "stem": "This philosophical perspective in education centers on human dignity and the individual needs, interests, and potential of each learner.", "plain": "This philosophy in education focuses on human dignity and on each learner's own needs, interests, and potential."}, {"n": 39, "stem": "This philosophical perspective holds that learners build understanding primarily through social interaction, discussion, and shared experience with others.", "plain": "This philosophy says learners build understanding mainly by working with others: talking, discussing, and sharing experiences."}, {"n": 40, "stem": "This principle holds that individuals with disabilities should have access to patterns of everyday life — school, community, and social participation — as close as possible to those of their peers without disabilities.", "plain": "This principle says people with disabilities should have everyday life (school, community, and social life) as close as possible to the life of their peers without disabilities."}, {"n": 41, "stem": "This 18th-century French educator founded the first public school for the Deaf in Paris around 1760 and developed an early system of manual signs.", "plain": "This French educator from the 1700s opened the first public school for the Deaf in Paris, around 1760.\nHe made an early system of hand signs."}, {"n": 42, "stem": "This French educator, blind from childhood, invented a tactile system of raised dots for reading and writing in 1824.", "plain": "This French educator was blind from childhood.\nIn 1824, he invented a system of raised dots for reading and writing by touch."}, {"n": 43, "stem": "Known as the \"Mother of Special Education in the Philippines,\" this figure spearheaded the formal establishment of the Philippine School for the Deaf and the Blind.", "plain": "This person is known as the “Mother of Special Education in the Philippines.”\nShe led the formal start of the Philippine School for the Deaf and the Blind."}, {"n": 44, "stem": "Enacted in 1992, this Philippine law is formally known as the Magna Carta for Disabled Persons.", "plain": "This Philippine law was passed in 1992.\nIts formal name is the Magna Carta for Disabled Persons.\nWhat is this law?"}, {"n": 45, "stem": "Enacted in 2022, this Philippine law declared education for learners with disabilities a right rather than a privilege and mandated the creation of Inclusive Learning Resource Centers.", "plain": "This Philippine law was passed in 2022.\nIt says education for learners with disabilities is a right, not a privilege.\nIt also requires Inclusive Learning Resource Centers.\nWhat is this law?"}], "rf": [{"id": "a", "range": "46–50", "stem": "Why is it important for a teacher to view learner diversity as a strength rather than a barrier to learning?", "plain": "Why is it important for a teacher to see learner diversity as a strength, and not as something that blocks learning?"}, {"id": "b", "range": "51–55", "stem": "As a future teacher, what is one concrete action you can take to make your classroom more inclusive, accessible, and welcoming to all learners?", "plain": "As a future teacher, what is ONE real action you can take to make your classroom more inclusive, accessible, and welcoming to all learners?"}], "gloss": [["institutions", "Large places, such as special schools or hospitals, where people stay or are cared for."], ["curriculum", "The lessons and subjects a school plans to teach."], ["IEPs", "Individualized Education Programs: written plans that set one learner's goals and supports."], ["IEP", "Individualized Education Program: a written plan that sets one learner's goals and supports."], ["faculty meeting", "A meeting of the teachers of a school."], ["neurotypical", "People whose brain development is typical, without a condition such as autism or ADHD."], ["paradigm", "A way of thinking about something."], ["assets", "Things that are useful or valuable."], ["remediated", "Fixed or corrected."], ["pacing", "How fast a lesson moves."], ["infanticide", "Killing a baby."], ["divine wrath", "The anger of a god or gods."], ["abandonment", "Leaving someone alone without care."], ["custodial care", "Basic care, like food and shelter, without real education or training."], ["segregation", "Keeping a group of people separate from others."], ["residential facilities", "Places where people live and receive care."], ["mocked", "Laughed at in a mean way."], ["Middle Ages", "A period in European history, about the years 500 to 1500."], ["Renaissance", "A period in European history, about the 1300s to the 1600s."], ["tactile", "Felt or read by touch."], ["pioneer", "One of the first people to do something."], ["colonial period", "The time when another country ruled the Philippines."], ["mandates", "Officially requires."], ["broadcast media", "Television and radio."], ["exceptionalities", "Conditions or gifts that make a learner's needs different from most learners."], ["assistive tools", "Devices or software that help a person with a disability do a task."], ["accommodations", "Changes in how a learner learns or is tested, such as extra time, without changing what the learner must learn."], ["readiness", "What a learner is ready to learn now, based on what they already know."], ["learning profile", "How a learner learns best."], ["enacted", "Made into law."], ["spearheaded", "Led."], ["privilege", "A special benefit that only some people get."], ["systematic", "Step by step, following a plan."], ["infer", "Figure out."]]};
+const MC=DATA.mc,ID=DATA.id,RF=DATA.rf,G=DATA.gloss.slice().sort((a,b)=>b[0].length-a[0].length);
+const STEPS=[...MC.map(q=>({k:"mc",q})),...ID.map(q=>({k:"id",q})),...RF.map(q=>({k:"rf",q}))];
+const N=STEPS.length,KEY="educ104-prelim-hi-v1";
+const blank=()=>({name:"",sec:"",mc:{},id:{},rf:{},flags:{},orig:false,scale:1,i:-1,start:null,sub:null});
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||blank()}catch(e){S=blank()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const $=id=>document.getElementById(id);
+const main=$("main"),top=$("top"),nav=$("nav");
+document.documentElement.style.setProperty("--scale",S.scale);
+
+function rich(text,gl=true){
+ let t=esc(text).replace(/\b(NOT|BEST|MOST|MAINLY|SOCIAL|ONE)\b/g,"<mark>$1</mark>");
+ if(!gl)return t;
+ const used=new Set();
+ G.forEach((g,gi)=>{
+  if(used.has(g[1]))return;
+  const re=new RegExp("(^|[^\\w>-])("+g[0].replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&")+")(?![\\w-])");
+  if(re.test(t)){t=t.replace(re,(m,p,w)=>{used.add(g[1]);return p+'<button type="button" class="gl" data-g="'+gi+'" aria-expanded="false">'+w+'</button>'})}
+ });
+ return t;
+}
+function wireGloss(){main.querySelectorAll(".gl").forEach(b=>b.onclick=e=>{e.stopPropagation();b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")==="true"?"false":"true");drawDefs()})}
+function drawDefs(){const box=$("defs");if(!box)return;const seen=new Set();
+ box.innerHTML=[...main.querySelectorAll('.gl[aria-expanded="true"]')].filter(b=>{const k=b.textContent.toLowerCase();if(seen.has(k))return false;seen.add(k);return true})
+ .map(b=>'<p class="def"><b>'+esc(b.textContent)+':</b> '+esc(G[+b.dataset.g][1])+'</p>').join("")}
+
+function answered(){let n=0;MC.forEach(q=>{if(S.mc[q.n])n++});ID.forEach(q=>{if((S.id[q.n]||"").trim())n++});RF.forEach(q=>{if((S.rf[q.id]||"").trim())n++});return n}
+function flagCount(){return Object.values(S.flags).filter(Boolean).length}
+function updTop(){const a=answered();$("pb").style.width=(a/N*100)+"%";$("ps").textContent=a+" of "+N+" answered"+(flagCount()?" · "+flagCount()+" marked to check":"")}
+
+function start(){
+ top.hidden=true;nav.hidden=true;
+ main.innerHTML='<div class="scr start"><h2>Prelim Exam</h2>'+
+ '<p class="small">Educ 104 – Foundations of Special and Inclusive Education</p>'+
+ '<p class="note"><b>3 parts.</b> Part I: 30 multiple choice. Part II: 15 identification (type a word or name). Part III: 2 short reflections (3 to 5 sentences each).</p>'+
+ '<ol class="steps">'+
+ '<li><div><b>One question at a time.</b>Tap the answer you choose. It turns blue and says <span class="chip">✓ Your answer</span>.</div></li>'+
+ '<li><div><b>Words with a dotted line have a meaning.</b>Tap the word to see what it means. Try it: <button type="button" class="gl" id="demo" aria-expanded="false">curriculum</button></div></li>'+
+ '<li><div><b>Simple wording is on.</b>Questions use short sentences. Tap <span class="chip">Show original wording</span> to see the exact words from the paper exam.</div></li>'+
+ '<li><div><b>Not sure? Mark it.</b>Tap <span class="chip">⚑ Mark to check later</span>. Find it again in <span class="chip">All questions</span>.</div></li>'+
+ '<li><div><b>Take your time.</b>There is no timer and no sound. Use <span class="chip">A−</span> <span class="chip">A+</span> to change the text size.</div></li>'+
+ '<li><div><b>Finish and send.</b>Check your answers, tap <span class="chip">Submit</span>, then tap <span class="chip">Copy my answers</span> and send them to your teacher.</div></li>'+
+ '</ol><div class="defs" id="defs"></div>'+
+ '<div class="field"><label for="nm">Your full name</label><input id="nm" autocomplete="name" value="'+esc(S.name)+'"></div>'+
+ '<div class="field"><label for="sc">Year and section</label><input id="sc" value="'+esc(S.sec)+'"></div>'+
+ '<p class="note">Your answers are saved on this device while you work. If the page closes, open it again on the same device to continue.</p>'+
+ '<button class="big" type="button" id="go">'+(S.i>=0?"Continue the exam":"Start the exam")+'</button></div>';
+ const nm=$("nm"),sc=$("sc"),go=$("go"),chk=()=>go.disabled=!nm.value.trim();
+ nm.oninput=()=>{S.name=nm.value;save();chk()};sc.oninput=()=>{S.sec=sc.value;save()};chk();
+ $("demo").onclick=function(){const o=this.getAttribute("aria-expanded")==="true";this.setAttribute("aria-expanded",o?"false":"true");$("defs").innerHTML=o?"":'<p class="def"><b>curriculum:</b> The lessons and subjects a school plans to teach.</p>'};
+ go.onclick=()=>{if(!S.start)S.start=new Date().toISOString();if(S.i<0)S.i=0;save();show(S.i)};
+}
+
+function optWords(opts){const all=opts.join(" "),seen=new Set(),hits=[];
+ G.forEach((g,gi)=>{if(seen.has(g[1]))return;const re=new RegExp("(^|[^\\w-])"+g[0].replace(/[-/\\^$*+?.()|[\]{}]/g,"\\$&")+"(?![\\w-])","i");if(re.test(all)){seen.add(g[1]);hits.push('<button type="button" class="gl" data-g="'+gi+'" aria-expanded="false">'+esc(g[0])+'</button>')}});
+ return hits.length?'<p class="word">Words in the choices: '+hits.join(" · ")+'</p>':''}
+function wording(){return '<div class="word"><button class="tb" type="button" id="wt" aria-pressed="'+S.orig+'">'+(S.orig?"Show simple wording":"Show original wording")+'</button><span>'+(S.orig?"You see the exact words from the paper exam.":"Same question in simpler sentences.")+'</span></div>'}
+function body(plain,orig){const ps=(S.orig?orig:plain).split("\n");return ps.map((p,k)=>'<p'+(k===ps.length-1?' class="ask"':'')+'>'+rich(p)+'</p>').join("")}
+
+function show(i){
+ if(S.sub){done();return}
+ S.i=i;save();top.hidden=false;nav.hidden=false;updTop();
+ if(i>=N){review();return}
+ const st=STEPS[i],q=st.q;let h="";
+ if(st.k==="mc"){
+  h='<div class="qh"><span class="qn">Question '+q.n+' <span class="small">of 30</span></span><span class="part">Part I · Multiple choice</span>'+(S.flags[q.n]?'<span class="flagged">⚑ Marked</span>':'')+'</div>'+
+  '<div class="qt">'+body(q.plain,q.stem)+'</div><div class="defs" id="defs" aria-live="polite"></div>'+wording()+
+  '<div class="opts" role="radiogroup" aria-label="Answer choices">'+q.opts.map((o,j)=>{const L="ABCD"[j];return '<div class="opt" role="radio" tabindex="0" aria-checked="'+(S.mc[q.n]===L)+'" data-l="'+L+'"><span class="L">'+L+'</span><span>'+rich(o,false)+'</span><span class="tick">✓ Your answer</span></div>'}).join("")+'</div>'+optWords(q.opts);
+ }else if(st.k==="id"){
+  h='<div class="qh"><span class="qn">Item '+q.n+' <span class="small">of 45</span></span><span class="part">Part II · Identification</span>'+(S.flags[q.n]?'<span class="flagged">⚑ Marked</span>':'')+'</div>'+
+  '<div class="qt">'+body(q.plain,q.stem)+'</div><div class="defs" id="defs" aria-live="polite"></div>'+wording()+
+  '<div class="ans"><label for="ia">Type the term, person, or law</label><input id="ia" autocomplete="off" spellcheck="false" value="'+esc(S.id[q.n]||"")+'"></div>'+
+  '<p class="small">Spelling is not perfect? Type it as best you can.</p>';
+ }else{
+  h='<div class="qh"><span class="qn">Items '+q.range+'</span><span class="part">Part III · Reflection · 5 points</span>'+(S.flags[q.id]?'<span class="flagged">⚑ Marked</span>':'')+'</div>'+
+  '<div class="qt">'+body(q.plain,q.stem)+'</div><div class="defs" id="defs" aria-live="polite"></div>'+wording()+
+  '<p class="small">Write <b>3 to 5 sentences</b>. Show what you learned and your view as a future teacher.</p>'+
+  '<div class="ans"><label for="ra">Your answer</label><textarea id="ra">'+esc(S.rf[q.id]||"")+'</textarea><span class="count" id="rc"></span></div>';
+ }
+ main.innerHTML='<div class="scr">'+h+'</div>';
+ wireGloss();
+ $("wt").onclick=()=>{S.orig=!S.orig;save();show(i)};
+ if(st.k==="mc"){main.querySelectorAll(".opt").forEach(b=>{const pick=()=>{S.mc[q.n]=b.dataset.l;save();main.querySelectorAll(".opt").forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));updTop()};
+  b.onclick=pick;b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();pick()}}})}
+ if(st.k==="id"){$("ia").oninput=e=>{S.id[q.n]=e.target.value;save();updTop()}}
+ if(st.k==="rf"){const ta=$("ra"),rc=$("rc"),cnt=()=>{const n=(ta.value.match(/[^.!?]+[.!?]+/g)||[]).length;rc.textContent=n+" sentence"+(n===1?"":"s")+" so far"};cnt();ta.oninput=()=>{S.rf[q.id]=ta.value;save();updTop();cnt()}}
+ setNav(i);window.scrollTo({top:0});
+}
+function fkey(i){const st=STEPS[i];return st.k==="rf"?st.q.id:st.q.n}
+function setNav(i){
+ const p=$("bP"),n=$("bN"),f=$("bF");p.disabled=i===0;n.disabled=i>=N;n.textContent=i===N-1?"Check answers →":"Next →";
+ f.parentNode.style.visibility=i>=N?"hidden":"visible";if(i>=N)return;
+ const k=fkey(i);f.setAttribute("aria-pressed",!!S.flags[k]);f.innerHTML=S.flags[k]?'⚑ <span>Marked</span>':'⚑ <span>Mark to check later</span>';
+ f.onclick=()=>{S.flags[k]=!S.flags[k];save();show(i)};
+}
+$("bP").onclick=()=>{if(S.i>0)show(S.i-1)};$("bN").onclick=()=>{if(S.i<N)show(S.i+1)};$("tAll").onclick=()=>show(N);
+const setScale=v=>{S.scale=Math.round(Math.min(1.6,Math.max(.85,v))*100)/100;document.documentElement.style.setProperty("--scale",S.scale);save()};
+$("tS").onclick=()=>setScale(S.scale-.1);$("tB").onclick=()=>setScale(S.scale+.1);
+
+function review(){
+ S.i=N;save();
+ const isA=i=>{const st=STEPS[i];return st.k==="mc"?!!S.mc[st.q.n]:st.k==="id"?!!(S.id[st.q.n]||"").trim():!!(S.rf[st.q.id]||"").trim()};
+ const lab=i=>{const st=STEPS[i];return st.k==="rf"?st.q.range:String(st.q.n)};
+ const miss=STEPS.map((s,i)=>i).filter(i=>!isA(i)).map(lab);
+ const cells=STEPS.map((s,i)=>'<button type="button" class="cell'+(isA(i)?" a":"")+(S.flags[fkey(i)]?" f":"")+'" data-i="'+i+'"'+(s.k==="rf"?' style="grid-column:span 2"':'')+' aria-label="'+lab(i)+(isA(i)?" answered":" not answered")+(S.flags[fkey(i)]?", marked":"")+'">'+lab(i)+'</button>').join("");
+ main.innerHTML='<div class="scr"><h2 style="font-size:1.6rem">Check your answers</h2>'+
+ '<div class="legend"><span><i class="sw a"></i>Answered</span><span><i class="sw"></i>Not answered</span><span><i class="sw f"></i>Marked to check</span></div>'+
+ '<p class="small">Tap a number to go back to it.</p><div class="grid">'+cells+'</div>'+
+ (miss.length?'<p class="warn"><b>Not answered yet:</b> '+miss.join(", ")+'</p>':'<p class="note"><b>Everything is answered.</b>'+(flagCount()?' You marked '+flagCount()+' to check. Look at them again if you like.':'')+'</p>')+
+ '<div class="confirm" id="cf"><p><b>Ready to submit?</b> After you submit, you cannot change your answers.</p><div class="row"><button class="big" type="button" id="s1">Submit my exam</button></div></div></div>';
+ main.querySelectorAll(".cell").forEach(c=>c.onclick=()=>show(+c.dataset.i));
+ $("s1").onclick=()=>{$("cf").innerHTML='<p><b>Are you sure?</b> You will not be able to change your answers.</p><div class="row"><button class="big" type="button" id="s2">Yes, submit</button><button class="nb" type="button" id="s3">No, go back</button></div>';
+  $("s3").onclick=review;$("s2").onclick=()=>{S.sub=new Date().toISOString();save();done()}};
+ setNav(N);window.scrollTo({top:0});
+}
+
+const fmt=iso=>iso?new Date(iso).toLocaleString([], {dateStyle:"medium",timeStyle:"short"}):"—";
+function payload(){const o={v:1,exam:"educ104-prelim",name:S.name,sec:S.sec,start:S.start,sub:S.sub,mc:{},id:{},rf:{}};
+ MC.forEach(q=>o.mc[q.n]=S.mc[q.n]||"");ID.forEach(q=>o.id[q.n]=(S.id[q.n]||"").trim());RF.forEach(q=>o.rf[q.id]=(S.rf[q.id]||"").trim());return o}
+function b64(s){return btoa(unescape(encodeURIComponent(s))).replace(/(.{76})/g,"$1\n")}
+function sheet(){
+ let t="EDUC 104 PRELIM EXAM · accessible online version\nName: "+S.name+"\nYear/Section: "+(S.sec||"—")+"\nStarted: "+fmt(S.start)+"\nSubmitted: "+fmt(S.sub)+"\n\nPART I. MULTIPLE CHOICE\n";
+ for(let r=0;r<6;r++){const row=[];for(let c=0;c<5;c++){const n=r*5+c+1;row.push((n<10?" ":"")+n+". "+(S.mc[n]||"_"))}t+=row.join("   ")+"\n"}
+ t+="\nPART II. IDENTIFICATION\n";ID.forEach(q=>t+=q.n+". "+((S.id[q.n]||"").trim()||"—")+"\n");
+ t+="\nPART III. REFLECTION\n";RF.forEach(q=>t+="\n"+q.range+". "+q.stem+"\n"+((S.rf[q.id]||"").trim()||"—")+"\n");
+ t+="\n--- CHECKER CODE (for the teacher; do not edit) ---\nE104P:"+b64(JSON.stringify(payload()))+"\n--- END ---\n";return t}
+function done(){
+ top.hidden=true;nav.hidden=true;
+ const mc=Array.from({length:30},(_,k)=>'<span><i>'+(k+1)+'.</i>'+(S.mc[k+1]||"—")+'</span>').join("");
+ main.innerHTML='<div class="scr">'+
+ '<div class="done"><span class="t"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg></span><div><h2 style="font-size:1.5rem">Exam submitted</h2><p>One more step: send your answers to your teacher.</p></div></div>'+
+ '<ol class="how"><li>Tap <b>Copy my answers</b>.</li><li>Open the message app your teacher told you to use.</li><li>Paste and send. Send all of it, including the code at the end.</li></ol>'+
+ '<div class="row"><button class="big" type="button" id="cp">Copy my answers</button></div><p id="cm" class="small" aria-live="polite"></p><div id="cb"></div>'+
+ '<div class="sheet"><p><b>Name:</b> '+esc(S.name)+' · <b>Year/Section:</b> '+esc(S.sec||"—")+'</p><p class="small">Started '+fmt(S.start)+' · Submitted '+fmt(S.sub)+'</p>'+
+ '<p><b>Part I. Multiple choice</b></p><div class="mcg">'+mc+'</div>'+
+ '<p><b>Part II. Identification</b></p><ol start="31">'+ID.map(q=>'<li>'+(esc((S.id[q.n]||"").trim())||"—")+'</li>').join("")+'</ol>'+
+ '<p><b>Part III. Reflection</b></p>'+RF.map(q=>'<p class="small">'+q.range+'</p><p class="rf">'+(esc((S.rf[q.id]||"").trim())||"—")+'</p>').join("")+'</div>'+
+ '<div id="rs" style="border-top:1px solid var(--line);padding-top:14px"><button class="tb" type="button" id="r1">For teachers: clear this device</button></div></div>';
+ $("cp").onclick=()=>{const txt=sheet(),m=$("cm");
+  const fb=()=>{$("cb").innerHTML='<label class="small" for="ct">Select all of this text, copy it, and send it:</label><textarea class="copy" id="ct" readonly></textarea>';const t=$("ct");t.value=txt;t.focus();t.select();m.textContent=""};
+  try{navigator.clipboard.writeText(txt).then(()=>{m.textContent="Copied. Now paste it in a message to your teacher and send it."},fb)}catch(e){fb()}};
+ $("r1").onclick=()=>{$("rs").innerHTML='<div class="confirm"><p><b>Delete this exam from this device?</b> Make sure the answers were sent first. This cannot be undone.</p><div class="row"><button class="nb pri" type="button" id="r2">Yes, delete and start over</button><button class="nb" type="button" id="r3">Cancel</button></div></div>';
+  $("r3").onclick=done;$("r2").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=blank();document.documentElement.style.setProperty("--scale",1);start()}};
+ window.scrollTo({top:0});
+}
+S.sub?done():start();
+}
+</script>
+</body>
+</html>
